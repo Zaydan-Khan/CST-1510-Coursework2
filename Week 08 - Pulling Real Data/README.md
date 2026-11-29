@@ -1,4 +1,4 @@
-# Week 8: Get your own data from an API
+\# Week 8: Get your own data from an API
 
 **This week your project gains:** `fetch_data.py`, a few small functions that ask an API for data and save it as `DATA/raw.csv`.
 
