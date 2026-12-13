@@ -1,3 +1,4 @@
+
 """
 SECRETS AND DEPLOYMENT
 =========================
@@ -10,7 +11,7 @@ Run:  python 02_secrets_and_deployment.py
 # Same idea as Week 9's os.environ, Streamlit-flavoured.
 #
 #   .streamlit/secrets.toml   (never committed - add it to .gitignore)
-#       AI_API_KEY = "sk-..."
+#       AI_API_KEY = "your_api_key_here"
 #
 #   In your app:
 #       import streamlit as st
@@ -59,7 +60,23 @@ for mistake, fix in MISTAKES.items():
 # --- TRY IT ------------------------------------------------------------------
 # 1. Write a requirements.txt for your own project, listing every library
 #    you actually import.
+
+# requirements.txt:
+# streamlit
+# pandas
+# requests
+# bcrypt
+
+
 # 2. Write a .streamlit/secrets.toml locally (not committed) for one secret
 #    your project needs.
+
+# .streamlit/secrets.toml:
+# AI_API_KEY = "your_api_key_here"
+
+
 # 3. Explain, in one sentence, why secrets go in the cloud dashboard, not
 #    in a file inside the repository, once you deploy.
+
+# Secrets go in the cloud dashboard to keep API keys private and prevent
+# other people from accessing them through the GitHub repository.

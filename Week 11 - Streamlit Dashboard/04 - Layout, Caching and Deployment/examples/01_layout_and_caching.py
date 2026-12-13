@@ -1,3 +1,4 @@
+
 """
 LAYOUT AND CACHING
 =====================
@@ -44,7 +45,8 @@ with st.expander("Advanced options"):
 # --- 4b. A quick chart, straight from a DataFrame ---------------------
 # No separate plotting library needed for something this simple.
 
-chart_data = pd.DataFrame({"open_issues": [4, 1, 9]}, index=["repo-a", "repo-b", "repo-c"])
+chart_data = pd.DataFrame({"open_issues": [4, 1, 9]}, index=[
+                          "repo-a", "repo-b", "repo-c"])
 st.bar_chart(chart_data)
 
 
@@ -66,37 +68,68 @@ def slow_load(n):
     time.sleep(1)     # pretend this is a real, slow operation
     return pd.DataFrame({"x": range(n)})
 
-df = slow_load(5)     # slow the first time this specific n is used, instant after
+
+# slow the first time this specific n is used, instant after
+df = slow_load(5)
 st.dataframe(df)
 
 
 # --- 6. Same idea, three fields ---------------------------------------------
 # Sidebar filters, columns and cache already ran above - three domains reusing them.
 
-st.sidebar.selectbox("Dataset category", ["survey", "logs"])                     # AI / Data Science
+# AI / Data Science
+st.sidebar.selectbox("Dataset category", ["survey", "logs"])
 tab_overview, tab_by_group = st.tabs(["Overview", "By group"])
 tab_overview.write("Dataset-level summary here.")
 
-sev_tab_high, sev_tab_low = st.tabs(["High severity", "Low severity"])           # Cyber Security
+sev_tab_high, sev_tab_low = st.tabs(
+    ["High severity", "Low severity"])           # Cyber Security
 sev_tab_high.write("Incidents needing attention now.")
+
 
 @st.cache_data
 def refresh_feed():
     return pd.DataFrame({"ip": ["10.0.0.5"], "severity": ["high"]})
 
+
 st.dataframe(refresh_feed())
 
-env_col1, env_col2 = st.columns(2)                                                # IT
+env_col1, env_col2 = st.columns(
+    2)                                                # IT
 env_col1.metric("CPU %", 42)
 env_col2.metric("Disk %", 87)
 
 
 # --- TRY IT ------------------------------------------------------------------
 # 1. Put two st.metric() calls side by side using st.columns(2).
+
+col1, col2 = st.columns(2)
+col1.metric("Total Users", 50)
+col2.metric("Active Users", 35)
+
+
 # 2. Add a second cached function and confirm it is only slow on its first
 #    call, not every rerun.
+
+@st.cache_data
+def another_cached_function(n):
+    time.sleep(1)
+    return pd.DataFrame({"numbers": range(n)})
+
+
+my_data = another_cached_function(10)
+st.dataframe(my_data)
+
+
 # 3. Explain, in one sentence, what happens to the cache if slow_load(5) is
 #    called again with a different number, like slow_load(10).
+
+st.write("Calling slow_load(10) creates a new cached result because the input is different.")
+
+
 # 4. Delete the key= from one of the two "Click me" buttons and run this
 #    file again - read the error Streamlit shows on the page, then put it
 #    back.
+
+# The buttons currently have different keys, so they work without errors.
+# Removing the keys causes StreamlitDuplicateElementId.

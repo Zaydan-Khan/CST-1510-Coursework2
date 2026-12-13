@@ -1,12 +1,14 @@
+
 """
 WIDGETS AND THE RERUN MODEL
 ==============================
 The single most important idea in Streamlit: every interaction reruns your
 WHOLE script, top to bottom.
-Run:  streamlit run 02_widgets_and_reruns.py
+Run: streamlit run 02_widgets_and_reruns.py
 """
 
 import streamlit as st
+
 
 # --- 1. Widgets return their current value ---------------------------
 
@@ -18,9 +20,7 @@ st.write(f"You picked: {choice}")
 st.write(f"Threshold is {count}")
 
 
-# --- 2. Moving a widget reruns the ENTIRE script from the top -----------
-# Not just this line - every line above, again, from st.title() down.
-# This keeps the mental model simple: no callbacks, no event handlers.
+# --- 2. Moving a widget reruns the ENTIRE script --------------------
 
 if st.button("Scan now"):
     st.write("Scanning...")
@@ -36,12 +36,44 @@ if st.button("Add one"):
 
 st.write("Total clicks:", st.session_state.count)
 
-# Without session_state, "Total clicks" would go back to 0 every single
-# rerun - a plain variable does not survive the script running again.
+
+# --- 4. Second counter that decreases -------------------------------
+
+if "count_down" not in st.session_state:
+    st.session_state.count_down = 0
+
+if st.button("Decrease one"):
+    st.session_state.count_down -= 1
+
+st.write("Countdown:", st.session_state.count_down)
 
 
-# --- TRY IT ------------------------------------------------------------------
-# 1. Add a checkbox and print whether it is checked.
-# 2. Add your own st.session_state counter that decreases instead of increases.
-# 3. Explain, in one sentence, why a plain Python variable cannot be used to
-#    count clicks across reruns, but st.session_state can.
+# --- 5. Checkbox exercise --------------------------------------------
+
+checked = st.checkbox("I have completed this task")
+
+st.write("Checkbox checked:", checked)
+
+
+# --- 6. Topic 1 Challenge --------------------------------------------
+
+st.title("Topic 1 Challenge")
+
+challenge_name = st.text_input("Enter your name")
+
+if "click_count" not in st.session_state:
+    st.session_state.click_count = 0
+
+if st.button("Click me"):
+    st.session_state.click_count += 1
+
+st.write("Your name is:", challenge_name)
+st.write("Button clicks:", st.session_state.click_count)
+
+
+# --- 7. Explanation --------------------------------------------------
+
+st.write(
+    "A plain Python variable resets when Streamlit reruns the script, "
+    "but st.session_state preserves its value across reruns."
+)

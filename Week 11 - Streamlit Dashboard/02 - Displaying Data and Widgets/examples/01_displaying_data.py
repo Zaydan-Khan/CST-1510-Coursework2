@@ -1,12 +1,16 @@
+
 """
 DISPLAYING DATA
 =================
 Turning a DataFrame into something someone else can actually read.
-Run:  streamlit run 01_displaying_data.py
+Run: streamlit run 01_displaying_data.py
 """
 
 import streamlit as st
 import pandas as pd
+
+
+# --- 1. Original DataFrame --------------------------------------------
 
 df = pd.DataFrame({
     "name": ["Router-A", "Switch-1", "AP-Lobby"],
@@ -14,30 +18,54 @@ df = pd.DataFrame({
     "status": ["WARNING", "OK", "OK"],
 })
 
-# --- 1. st.dataframe - interactive, sortable, scrollable -----------
+
+# --- 2. st.dataframe - interactive, sortable, scrollable ---------------
 
 st.dataframe(df)
 
 
-# --- 2. st.table - static, simpler, no sorting ---------------------
+# --- 3. st.table - static, simpler, no sorting -------------------------
 
 st.table(df.head(2))
 
 
-# --- 3. st.metric - a big headline number, with an optional delta -----
+# --- 4. st.metric - a big headline number ------------------------------
 
 st.metric("Devices online", 11, delta=-1)
 
 
-# --- 4. Status messages - colour-coded, instantly readable ---------
+# --- 5. Status messages - colour-coded, instantly readable --------------
 
 st.success("All systems normal")
 st.warning("1 device needs attention")
 st.error("Firewall unreachable")
 
 
-# --- TRY IT ------------------------------------------------------------------
-# 1. Build a small DataFrame of your own and display it with st.dataframe().
-# 2. Show a metric for how many rows are flagged in your DataFrame.
-# 3. Use st.success/st.warning/st.error to report your flagged count,
-#    choosing the right one based on whether it is 0 or more than 0.
+# --- 6. YOUR TURN: Build your own DataFrame -----------------------------
+
+my_df = pd.DataFrame({
+    "name": ["Laptop-1", "Server-1", "Printer-1", "Router-2"],
+    "open_issues": [0, 4, 2, 0],
+    "status": ["OK", "WARNING", "WARNING", "OK"],
+})
+
+st.subheader("My DataFrame")
+st.dataframe(my_df)
+
+
+# --- 7. Show a metric for the number of flagged rows -------------------
+
+flagged_count = len(my_df[my_df["open_issues"] > 0])
+
+st.metric("Flagged devices", flagged_count)
+
+
+# --- 8. Choose the correct status message -------------------------------
+
+if flagged_count == 0:
+    st.success("All systems normal")
+else:
+    st.warning(f"{flagged_count} device(s) need attention")
+
+
+# --- TRY IT COMPLETED ---------------------------------------------------
