@@ -11,10 +11,10 @@ from app_model.models import AnimalCase
 TABLE = "records"
 
 
-# Historical NOAA records
+# HISTORICAL NOAA RECORDS
 
 def load_csv(conn, csv_path):
-
+    """Load historical NOAA records from a CSV file."""
     df = pd.read_csv(csv_path)
 
     df.to_sql(
@@ -28,16 +28,15 @@ def load_csv(conn, csv_path):
 
 
 def get_columns(conn):
-
+    """Return the column names in the historical records table."""
     cur = conn.cursor()
-
     cur.execute(f"SELECT * FROM {TABLE} LIMIT 0")
 
     return [column[0] for column in cur.description]
 
 
 def get_all_records(conn):
-
+    """Return all historical records, including their SQLite row IDs."""
     return pd.read_sql(
         f"SELECT rowid AS row_id, * FROM {TABLE}",
         conn
@@ -45,27 +44,26 @@ def get_all_records(conn):
 
 
 def count_records(conn):
-
+    """Return the total number of historical records."""
     cur = conn.cursor()
-
     cur.execute(f"SELECT COUNT(*) FROM {TABLE}")
 
     return cur.fetchone()[0]
 
 
 def _check_column(conn, column):
-
+    """Check that a requested column exists."""
     if column not in get_columns(conn):
         raise ValueError(f"Unknown column: {column}")
 
 
 def search_records(conn, column, text):
-
+    """Search a selected column using partial text matching."""
     _check_column(conn, column)
 
     sql = (
-        f"SELECT rowid AS row_id, * FROM {TABLE} "
-        f"WHERE {column} LIKE ?"
+        f'SELECT rowid AS row_id, * FROM {TABLE} '
+        f'WHERE "{column}" LIKE ?'
     )
 
     return pd.read_sql(
@@ -76,7 +74,7 @@ def search_records(conn, column, text):
 
 
 def update_record(conn, row_id, column, value):
-
+    """Update a field in a historical record."""
     _check_column(conn, column)
 
     cur = conn.cursor()
@@ -92,7 +90,7 @@ def update_record(conn, row_id, column, value):
 
 
 def delete_record(conn, row_id):
-
+    """Delete a historical record using its SQLite row ID."""
     cur = conn.cursor()
 
     cur.execute(
@@ -105,10 +103,10 @@ def delete_record(conn, row_id):
     return cur.rowcount
 
 
-# C-WORLD registered cases
+# C-WORLD REGISTERED CASES
 
 def get_all_cases(conn):
-
+    """Return all user-registered wildlife cases."""
     return pd.read_sql(
         "SELECT * FROM cases",
         conn
@@ -116,7 +114,7 @@ def get_all_cases(conn):
 
 
 def add_case(conn, species, date, location, condition, notes):
-
+    """Create and store a new wildlife case."""
     case = AnimalCase(
         species,
         date,
@@ -147,7 +145,7 @@ def update_case(
     conn, case_id, species, date,
     location, condition, status, notes
 ):
-
+    """Update an existing registered wildlife case."""
     cur = conn.cursor()
 
     cur.execute("""
@@ -175,7 +173,7 @@ def update_case(
 
 
 def delete_case(conn, case_id):
-
+    """Delete a registered wildlife case."""
     cur = conn.cursor()
 
     cur.execute(
@@ -185,27 +183,4 @@ def delete_case(conn, case_id):
 
     conn.commit()
 
-    return cur.rowcount
-
-
-def update_record(conn, row_id, column, value):
-    _check_column(conn, column)
-
-    cur = conn.cursor()
-    cur.execute(
-        f'UPDATE {TABLE} SET "{column}" = ? WHERE rowid = ?',
-        (value, row_id)
-    )
-    conn.commit()
-    return cur.rowcount
-
-
-def delete_record(conn, row_id):
-    cur = conn.cursor()
-
-    cur.execute(
-        f"DELETE FROM {TABLE} WHERE rowid = ?",
-        (row_id,)
-    )
-    conn.commit()
     return cur.rowcount
