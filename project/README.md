@@ -5,6 +5,8 @@ C-WORLD is a Python-based wildlife observation and rehabilitation management app
 
 The application focuses on cetacean and marine mammal observations, providing tools for exploring historical wildlife records, managing registered cases, viewing data analytics and interacting with an AI-powered marine biology assistant.
 
+**Live Application:** https://cst-1510-coursework2-mrfkaapavqnrfbnnxycypv.streamlit.app
+
 ## Features
 
 - **User Authentication:** User registration and login with bcrypt password hashing.
@@ -29,8 +31,7 @@ The original Excel dataset is processed to retain the following fields:
 
 The data is cleaned and exported into CSV format before being loaded into the SQLite database.
 
-**Data source:** NOAA Fisheries.  
-[NOAA Fisheries](https://www.fisheries.noaa.gov/)
+**Data source:** [NOAA Fisheries](https://www.fisheries.noaa.gov/)
 
 ## Technologies
 
@@ -69,7 +70,8 @@ project/
 │   └── 4_Ask_AI.py
 │
 ├── tests/
-│   └── test_records.py
+│   ├── test_records.py
+│   └── test_users_and_models.py
 │
 ├── main.py
 ├── fetch_data.py
@@ -83,7 +85,7 @@ project/
 1. Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/zaydan-khan/cst-1510-coursework2
 ```
 
 2. Navigate into the project directory:
@@ -110,46 +112,4 @@ Do not commit this file or expose your API key publicly.
 
 ## Running the Application
 
-If the database has not yet been initialised, prepare and load the dataset:
-
-```bash
-python3 fetch_data.py
-python3 load_data.py
-```
-
-Then start the application:
-
-```bash
-streamlit run main.py
-```
-
-## Running Tests
-
-Run the automated tests from the project directory:
-
-```bash
-python3 -m pytest tests/ -v
-```
-
-The test suite covers historical record operations and registered wildlife case management.
-
-## Security
-
-- Passwords are hashed using bcrypt.
-- SQL queries use parameterised values.
-- API credentials are stored using Streamlit secrets.
-- Sensitive database and configuration files are excluded through `.gitignore`.
-
-## Future Improvements
-
-Potential future developments include:
-
-- Integration of additional cetacean datasets.
-- More detailed wildlife tracking and case histories.
-- Improved record-level AI querying.
-- Additional data visualisations and analytical tools.
-- Deployment for wider access.
-
-## Author
-
-Developed as an individual coursework project for CST1510 – Introduction to AI and Data Science.
+The application automatically initialises its database tables
